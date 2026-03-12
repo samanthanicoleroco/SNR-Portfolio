@@ -1,0 +1,437 @@
+/* =========================
+   FONTS & GLOBAL
+   ========================= */
+@import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Playfair+Display:wght@400;700&display=swap');
+
+:root {
+  --bg1: #fff5f6;
+  --bg2: #ffeef2;
+  --ink: #2a0f16;
+  --muted: rgba(42, 15, 22, 0.62);
+  --accent: #d16210; 
+  --scarlet: #FF2400; 
+  --nav-bg: #1a1a1a;
+  --shadow: rgba(70, 10, 20, 0.08);
+}
+
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 100px;
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  font-family: 'Quicksand', sans-serif;
+  color: var(--ink);
+  background: linear-gradient(180deg, var(--bg1), var(--bg2));
+  line-height: 1.6;
+  overflow-x: hidden;
+  letter-spacing: 0.02em;
+}
+
+/* ANIMATION BASE STATE */
+.side-layout-section, .hero {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: all 0.8s ease-out;
+}
+
+.section-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* DARK NAVBAR */
+.navbar {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  z-index: 1000;
+  padding: 35px 10%; /* top/bottom can be changed based how thick u want it to be */
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background: var(--nav-bg);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: padding 0.4s ease, background 0.4s ease, box-shadow 0.4s ease;/* Smoothly transition height if you ever change it via scroll */
+}
+.navbar-scrolled {
+  padding: 15px 10% !important; /* Thinner padding on scroll */
+  background: rgba(26, 26, 26, 0.98); /* Slightly more solid/darker */
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+}
+
+/* Ensure the logo scales down slightly when the navbar shrinks */
+.navbar-scrolled .nav-logo {
+  height: 75px; 
+}
+
+.brand {
+  position: relative;
+  width: 200px; 
+  /* Setting height to 0 ensures it doesn't fight with the padding */
+  height: 0; 
+  display: flex;
+  align-items: center;
+}
+.nav-logo {
+  height: 100px; 
+  width: auto;
+  position: absolute; 
+  top: 50%;
+  /* This keeps it centered */
+  transform: translateY(-50%); 
+  transition: transform 0.3s ease;
+  z-index: 1001;
+}
+/* FIX: Combine the centering and the scaling here */
+.nav-logo:hover {
+  transform: translateY(-50%) scale(1.08); 
+}
+/* Ensure the links stay vertically centered with the larger logo */
+.nav-links {
+  display: flex;
+  align-items: center;
+}
+.nav-links a {
+  text-decoration: none;
+  color: #ffffff;
+  margin-left: 30px;
+  font-weight: 700;
+  font-size: 1.1rem;
+  text-transform: uppercase;
+  transition: color 0.3s ease;
+  position: relative;
+}
+
+.nav-links a:hover { color: var(--scarlet); }
+
+.nav-links a::after {
+  content: '';
+  position: absolute;
+  width: 0; height: 2px;
+  bottom: -4px; left: 0;
+  background-color: var(--scarlet);
+  transition: width 0.3s ease;
+}
+.nav-links a:hover::after { width: 100%; }
+
+/* =========================
+   HERO SECTION
+   ========================= */
+.container {
+  max-width: 1300px;
+  margin: 0 auto;
+  padding: 0 40px;
+}
+
+.hero {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: center;
+  gap: 60px;
+  min-height: 90vh;
+  padding-top: 80px;
+}
+
+.hero-image { flex: 0 0 450px; }
+
+.image-frame {
+  width: 100%;
+  border-radius: 24px;
+  overflow: hidden;
+  box-shadow: 0 20px 40px var(--shadow);
+}
+
+.avatar-img { width: 100%; display: block; }
+
+.hero-content { flex: 1; }
+
+.name-title {
+  font-family: 'Playfair Display', serif;
+  font-size: 4.5rem;
+  margin: 10px 0;
+  font-weight: 700;
+  line-height: 1.1;
+}
+
+#aboutText {
+  width: 100%;
+  border: none;
+  background: transparent;
+  font-size: 1.3rem;
+  text-align: justify;
+  line-height: 1.8;
+  color: var(--muted);
+  resize: none;
+  outline: none;
+  overflow: hidden;
+  height: auto;
+}
+
+/* =========================
+   SIDE LAYOUT SECTIONS
+   ========================= */
+.side-layout-section {
+  display: grid;
+  grid-template-columns: 350px 1fr;
+  gap: 40px;
+  padding: 80px 0;
+  border-top: 1px solid rgba(209, 98, 16, 0.1);
+}
+
+.section-label {
+  font-family: 'Playfair Display', serif;
+  font-size: 3.5rem;
+  line-height: 1;
+  font-weight: 400;
+  margin: 0;
+}
+
+.dynamic-entry { 
+  margin-bottom: 24px;
+  opacity: 0;
+  transform: translateX(-20px);
+  transition: all 0.6s ease-out;
+}
+.year-marker {
+  font-size: 1.25rem;
+  font-weight: 700;
+  color: var(--accent);
+  display: block;
+  margin-bottom: 2px;
+}
+
+.job-title {
+  font-size: 1.8rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  margin-bottom: 4px;
+  color: var(--ink);
+  line-height: 1.1;
+}
+
+.blog-link {
+  text-decoration: none;
+  color: var(--ink);
+  transition: all 0.3s ease;
+  position: relative;
+  display: inline-block;
+  font-weight: 700;
+}
+
+.blog-link:visited { color: var(--ink); }
+.blog-link:hover { color: var(--scarlet); }
+
+.blog-link::after {
+  content: '';
+  position: absolute;
+  width: 0; height: 2px;
+  bottom: -2px; left: 0;
+  background-color: var(--scarlet);
+  transition: width 0.3s ease;
+  opacity: 0.6;
+}
+
+.blog-link:hover::after { width: 100%; }
+
+/* =========================
+   SKILLS
+   ========================= */
+.skills-container {
+  display: flex;
+  flex-direction: column;
+  gap: 35px;
+  width: 100%;
+}
+
+.skill-name {
+  display: block;
+  font-weight: 700;
+  margin-bottom: 12px;
+  font-size: 1.4rem;
+  color: var(--ink);
+}
+
+.skill-bar-bg {
+  width: 100%;
+  height: 18px;
+  background: rgba(209, 98, 16, 0.1);
+  border-radius: 12px;
+  overflow: hidden;
+}
+
+.skill-progress {
+  height: 100%;
+  width: 0%;
+  background: var(--accent);
+  border-radius: 12px;
+  transition: width 1.5s cubic-bezier(0.17, 0.67, 0.83, 0.67);
+}
+
+.section-visible .skill-progress {
+  box-shadow: 0 0 10px rgba(209, 98, 16, 0.3); /* adds a subtle glow to the skill bar when it fills */
+}
+
+/* =========================
+   SOCIAL MEDIA GALLERY (3-COLUMN FIX)
+   ========================= */
+.social-gallery {
+    column-count: 3; /* Increased columns to shrink image size */
+    column-gap: 20px;
+    width: 100%;
+    max-width: 1000px; /* Prevents the gallery from becoming too large on desktops */
+    margin: 0; 
+}
+
+.gallery-item {
+    display: inline-block; 
+    width: 100%;
+    margin-bottom: 20px; 
+    overflow: hidden; 
+    border-radius: 12px; /* Matches rounded corners in samples */
+    box-shadow: 0 4px 12px var(--shadow);
+    transition: transform 0.3s ease;
+}
+
+.gallery-item img {
+    width: 100%;
+    height: auto; 
+    display: block;
+    transition: transform 0.5s ease;
+}
+
+.gallery-item:hover {
+  transform: translateY(-8px);
+}
+
+.gallery-item:hover img {
+  transform: scale(1.08);
+}
+
+/* =========================
+   CONTACT FOOTER
+   ========================= */
+.footer-contact {
+  background-color: var(--nav-bg);
+  color: #ffffff;
+  padding: 80px 10%;
+}
+
+.footer-container {
+  max-width: 1300px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 1fr 1fr 1fr; /* Creates three equal columns */
+  align-items: center;
+  gap: 20px;
+}
+.footer-heading {
+  font-family: 'Playfair Display', serif;
+  font-size: 4rem;
+  color: var(--accent);
+  margin: 0;
+}
+.footer-logo {
+  height: 300px; /* Adjust size as needed */
+  width: auto;
+  object-fit: contain;
+}
+.footer-center {
+  text-align: center;
+}
+.footer-left {
+  display: flex;
+  justify-content: flex-start;
+}
+.footer-right {
+  text-align: right;
+}
+.contact-name {
+  text-transform: uppercase;
+  letter-spacing: 2px;
+  color: var(--accent);
+  font-size: 1.5rem;
+  margin-bottom: 10px;
+}
+
+.contact-detail {
+  font-size: 1.2rem;
+  margin: 5px 0;
+  opacity: 0.9;
+}
+
+.social-wrapper { margin-top: 30px; }
+
+.social-label {
+  font-size: 0.9rem;
+  letter-spacing: 2px;
+  color: var(--accent);
+  margin-bottom: 15px;
+}
+
+.social-icons-row {
+    display: flex;
+    gap: 15px;
+    justify-content: flex-end;
+}
+
+.social-btn {
+    color: #ffffff; 
+    font-size: 1.5rem;
+    background: rgba(209, 98, 16, 0.2); 
+    width: 50px;
+    height: 50px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: all 0.3s ease; 
+    text-decoration: none;
+}
+
+.social-btn:hover {
+    background: var(--scarlet); 
+    color: #ffffff;
+    transform: translateY(-8px);
+    box-shadow: 0 5px 15px rgba(255, 36, 0, 0.3);
+}
+
+/* =========================
+   MOBILE RESPONSIVENESS
+   ========================= */
+@media (max-width: 1100px) {
+  .navbar { padding: 10px 5%; }
+  .nav-logo { height: 50px; }
+  .nav-links a { margin-left: 15px; font-size: 0.9rem; }
+  .hero { flex-direction: column; text-align: center; padding-top: 120px; }
+  .side-layout-section { grid-template-columns: 1fr; text-align: center; }
+  .hero-image { flex: 0 0 300px; width: 300px; }
+  .name-title { font-size: 3rem; }
+  
+  .social-gallery {
+    column-count: 2; /* Drops to 2 columns on tablets */
+  }
+
+  .footer-container {
+    grid-template-columns: 1fr;
+    text-align: center;
+    gap: 40px;
+  }
+  .footer-left, .footer-right {
+    justify-content: center;
+    text-align: center;
+  }
+  .social-icons-row {
+    justify-content: center;
+  }
+}
+
+@media (max-width: 600px) {
+  .social-gallery {
+    column-count: 1; /* Drops to 1 column on mobile phones */
+  }
+}

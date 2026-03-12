@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Samantha Nicole Roco | Portfolio</title>
+
+  <link rel="icon" type="image/png" href="image/Sam Roco Portfolio.png">
+  <link rel="apple-touch-icon" href="image/Sam Roco Portfolio.png">
+  
+  <link rel="stylesheet" href="style.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;500;700&family=Playfair+Display:wght@700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+  
+  <script defer src="app.js"></script>
+</head>
+
+<body>
+  <nav class="navbar">
+    <div class="brand">
+      <a href="#about">
+        <img src="image/srportfolio.png" alt="Samantha Nicole Roco" class="nav-logo" />
+      </a>
+    </div>
+    <div class="nav-links">
+      <a href="#about">About</a>
+      <a href="#experience">Experience</a>
+      <a href="#skills">Skills</a>
+      <a href="#blogs">Blogs</a>
+      <a href="#socialMedia">Work</a>
+    </div>
+  </nav>
+
+  <main class="container">
+    
+    <section class="hero" id="about">
+      <div class="hero-image">
+        <div class="image-frame">
+          <img src="image/samrocoimage.jpg" alt="Samantha Nicole Roco" class="avatar-img" />
+        </div>
+      </div>
+
+      <div class="hero-content">
+        <span class="subtitle" style="font-weight: 500; text-transform: uppercase; letter-spacing: 1px;">Content Writer & Virtual Admin</span>
+        <h1 class="name-title">Samantha Nicole Roco</h1>
+        <div class="bio-wrapper">
+          <textarea id="aboutText" readonly rows="4" placeholder="Loading bio..."></textarea>
+        </div>
+      </div>
+    </section>
+
+    <section id="experience" class="side-layout-section">
+      <h2 class="section-label">Experience</h2>
+      <div id="experienceList" class="dynamic-list"></div>
+    </section>
+
+    <section id="education" class="side-layout-section">
+      <h2 class="section-label">Education</h2>
+      <div id="educationList" class="dynamic-list"></div>
+    </section>
+
+    <section id="skills" class="side-layout-section">
+      <h2 class="section-label">Skills</h2>
+      <div id="skillsList" class="skills-container"></div> 
+    </section>
+
+    <section id="blogs" class="side-layout-section">
+      <h2 class="section-label">Previous Blogs</h2>
+      <div id="blogsList" class="dynamic-list"></div>
+    </section>
+
+    <section id="socialMedia" class="side-layout-section">
+      <h2 class="section-label">Social Media Content</h2>
+      <div id="socialMediaList" class="social-gallery"></div> 
+    </section>
+
+  </main>
+
+  <footer id="footerContact" class="footer-contact"></footer>
+
+  <div style="text-align: center; padding: 20px; background: #1a1a1a; color: #666; font-size: 0.8rem; border-top: 1px solid #333;">
+    <p>&copy; 2026 Samantha Nicole Roco. All rights reserved.</p>
+  </div>
+</body>
+</html>
